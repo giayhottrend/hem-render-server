@@ -13,6 +13,13 @@ pipe = AnimateDiffPipeline.from_pretrained(
     BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
 )
+for _name, _comp in pipe.components.items():
+    try:
+        _comp.to("cuda")
+    except Exception as _e:
+        print("skip move", _name, _e)
+import torch as _t
+_t.cuda.empty_cache()
 
 negative = (
     "worst quality, low quality, blurry, deformed, distorted face, watermark, text, "
