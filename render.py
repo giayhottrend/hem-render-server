@@ -1,8 +1,13 @@
-import math, random, subprocess, sys
+import math, random, subprocess, sys, os
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS, DUR = 1280, 720, 24, 25.9
-BOLD, REG = "/system/fonts/DroidSans-Bold.ttf", "/system/fonts/DroidSans.ttf"
+def _pick(*paths):
+    for p in paths:
+        if os.path.exists(p): return p
+    return paths[0]
+BOLD = _pick("/system/fonts/DroidSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+REG = _pick("/system/fonts/DroidSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 def font(s, b=True): return ImageFont.truetype(BOLD if b else REG, s)
 def clamp(x, a, b): return max(a, min(b, x))
 def lerp(a, b, t): return a + (b - a) * t
