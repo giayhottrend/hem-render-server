@@ -1,19 +1,21 @@
 import subprocess, sys
 subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate"])
 
+import os
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import torch
 from diffusers import AnimateDiffPipeline, MotionAdapter, EulerDiscreteScheduler
 from diffusers.utils import export_to_video
 
 BASE = "Lykon/dreamshaper-8"
 adapter = MotionAdapter.from_pretrained(
-    "guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16
+    "guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16, device_map="cuda"
 )
 pipe = AnimateDiffPipeline.from_pretrained(
     BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
 )
-pipe.to("cuda")
+pipe.vae.enable_slicing()
 
 prompt = (
     "3D Pixar style animation render, a cute small dog wearing a red plaid shirt "
