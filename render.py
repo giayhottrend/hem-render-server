@@ -203,7 +203,7 @@ if __name__ == "__main__":
     else:
         cmd = ["ffmpeg","-y","-hide_banner","-loglevel","error",
                "-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:0",
-               "-map","0:v","-map","1:a","-c:v","libx264","-preset","veryfast","-crf","20",
+               "-map","0:v","-pix_fmt","yuv420p","-c:v","libx264","-preset","veryfast","-crf","20",
                "output/video.mp4"]
         import os; os.makedirs('output', exist_ok=True)
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
