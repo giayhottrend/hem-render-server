@@ -9,8 +9,9 @@ from diffusers.utils import export_to_video
 
 BASE = "Lykon/dreamshaper-8"
 adapter = MotionAdapter.from_pretrained(
-    "guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16, device_map="cuda"
+    "guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16
 )
+adapter.to("cuda")
 pipe = AnimateDiffPipeline.from_pretrained(
     BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
