@@ -22,26 +22,26 @@ pipe.vae.enable_slicing()
 torch.cuda.empty_cache()
 
 negative = (
-    "worst quality, low quality, blurry, deformed, distorted face, watermark, text, "
+    "retro, vintage, 1980s, vhs, grainy, old film, lowres, worst quality, low quality, blurry, deformed, distorted face, watermark, text, "
     "oversaturated, noisy, static, morphing, duplicate"
 )
 
 scenes = [
     (
-        "Wide establishing shot, 3D Pixar style animation, a sunny Vietnamese alley "
+        "Modern 3D Pixar movie still, ultra detailed sharp octane render, vibrant clean colors, wide establishing shot, a sunny Vietnamese alley "
         "with pink bougainvillea flowers and a turquoise gate, a cute dog in a red "
         "plaid shirt walks out of the gate, warm golden sunlight, cinematic camera "
         "tracking forward",
         42,
     ),
     (
-        "Close-up 3D Pixar style animation, a cute dog wearing a red plaid shirt "
+        "Modern 3D Pixar movie still, ultra detailed sharp octane render, close-up, a cute dog wearing a red plaid shirt "
         "happily walking toward camera on a sunny alley sidewalk, pink bougainvillea "
         "petals falling, joyful expression, golden sunlight",
         43,
     ),
     (
-        "3D Pixar style animation, a cute white duck waddles beside the dog in a red "
+        "Modern 3D Pixar movie still, ultra detailed sharp octane render, a cute white duck waddles beside the dog in a red "
         "plaid shirt along a sunny Vietnamese alley, both looking at camera happily, "
         "pink bougainvillea flowers, warm golden light, ending shot",
         44,
@@ -54,8 +54,10 @@ for prompt, seed in scenes:
         prompt,
         negative_prompt=negative,
         num_frames=32,
-        guidance_scale=7.5,
-        num_inference_steps=25,
+        width=768,
+        height=768,
+        guidance_scale=8.5,
+        num_inference_steps=30,
         generator=torch.Generator(device="cuda").manual_seed(seed),
     ).frames[0]
     all_frames.extend(frames)
