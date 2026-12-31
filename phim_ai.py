@@ -1,15 +1,29 @@
 
 import subprocess, sys
-subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate"])
+subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate", "bitsandbytes"])
 
 import torch
-from diffusers import WanPipeline
+from diffusers import WanPipeline, AutoencoderKLWan, WanTransformer3DModel, UniPCMultistepScheduler
 from diffusers.utils import export_to_video
+from transformers import UMT5EncoderModel, AutoTokenizer, BitsAndBytesConfig
 
-pipe = WanPipeline.from_pretrained(
-    "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
-    torch_dtype=torch.float16,
-    device_map="cuda",
+REPO = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+text_encoder = UMT5EncoderModel.from_pretrained(
+    REPO, subfolder="text_encoder", torch_dtype=torch.float16,
+    quantization_config=BitsAndBytesConfig(load_in_8bit=True), device_map="cuda",
+)
+transformer = WanTransformer3DModel.from_pretrained(
+    REPO, subfolder="transformer", torch_dtype=torch.float16, device_map="cuda",
+)
+vae = AutoencoderKLWan.from_pretrained(
+    REPO, subfolder="vae", torch_dtype=torch.float16, device_map="cuda",
+)
+pipe = WanPipeline(
+    transformer=transformer,
+    vae=vae,
+    text_encoder=text_encoder,
+    tokenizer=AutoTokenizer.from_pretrained(REPO, subfolder="tokenizer"),
+    scheduler=UniPCMultistepScheduler.from_pretrained(REPO, subfolder="scheduler"),
 )
 pipe.vae.enable_tiling()
 
