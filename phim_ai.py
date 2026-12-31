@@ -9,9 +9,8 @@ from diffusers.utils import export_to_video
 pipe = WanPipeline.from_pretrained(
     "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
     torch_dtype=torch.float16,
-    device_map="cuda",
 )
-pipe.to("cuda")
+pipe.enable_model_cpu_offload()
 
 prompt = (
     "A cute 3D animated dog wearing a red plaid shirt walks out of a turquoise gate "
