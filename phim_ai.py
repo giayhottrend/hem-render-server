@@ -5,13 +5,12 @@ import torch
 from diffusers import AnimateDiffPipeline, MotionAdapter, EulerDiscreteScheduler
 from diffusers.utils import export_to_video
 
-BASE = "SG161222/Realistic_Vision_V5.1"
+BASE = "Lykon/dreamshaper-8"
 adapter = MotionAdapter.from_pretrained(
     "guoyww/animatediff-motion-adapter-v1-5-2", torch_dtype=torch.float16
 )
-scheduler = EulerDiscreteScheduler.from_pretrained(BASE, subfolder="scheduler")
 pipe = AnimateDiffPipeline.from_pretrained(
-    BASE, motion_adapter=adapter, scheduler=scheduler,
+    BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
 )
 pipe.enable_vae_slicing()
