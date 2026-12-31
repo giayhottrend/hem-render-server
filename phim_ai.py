@@ -16,6 +16,7 @@ pipe = AnimateDiffPipeline.from_pretrained(
     BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
 )
+pipe.to("cuda")
 pipe.vae.enable_slicing()
 
 prompt = (
