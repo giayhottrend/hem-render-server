@@ -13,7 +13,6 @@ pipe = AnimateDiffPipeline.from_pretrained(
     BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
 )
-_t.cuda.empty_cache()
 
 negative = (
     "worst quality, low quality, blurry, deformed, distorted face, watermark, text, "
