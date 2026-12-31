@@ -1,5 +1,6 @@
 
-%pip install -q diffusers transformers accelerate
+import subprocess, sys
+subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate"])
 
 import torch
 from diffusers import WanPipeline
