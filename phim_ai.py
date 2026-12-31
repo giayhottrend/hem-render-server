@@ -1,4 +1,3 @@
-!nvidia-smi
 
 %pip install -q diffusers transformers accelerate
 
