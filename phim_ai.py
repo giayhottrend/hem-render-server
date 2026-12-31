@@ -13,6 +13,7 @@ pipe = AnimateDiffPipeline.from_pretrained(
     BASE, motion_adapter=adapter,
     torch_dtype=torch.float16, device_map="cuda",
 )
+pipe.to("cuda")
 
 prompt = (
     "3D Pixar style animation render, a cute small dog wearing a red plaid shirt "
